@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STYLEORA | Fashion Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#faf8f5;
+color:#222;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 7%;
+background:white;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 10px #ddd;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+letter-spacing:2px;
+color:#b46b55;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+margin:0 15px;
+font-size:14px;
+}
+
+nav a:hover{
+color:#b46b55;
+}
+
+.icons button{
+border:none;
+background:none;
+font-size:20px;
+cursor:pointer;
+margin-left:15px;
+}
+
+.hero{
+height:550px;
+background:
+linear-gradient(90deg,rgba(0,0,0,.5),transparent),
+url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600')
+center/cover;
+display:flex;
+align-items:center;
+padding:8%;
+color:white;
+}
+
+.hero-content{
+max-width:500px;
+}
+
+.hero h1{
+font-size:55px;
+line-height:1.2;
+}
+
+.hero p{
+margin:20px 0;
+font-size:17px;
+}
+
+.shop-btn{
+background:#b46b55;
+color:white;
+border:none;
+padding:14px 35px;
+cursor:pointer;
+font-size:15px;
+border-radius:4px;
+}
+
+.shop-btn:hover{
+background:#8d4d3b;
+}
+
+.categories{
+padding:60px 7%;
+text-align:center;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:35px;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.category{
+height:320px;
+position:relative;
+overflow:hidden;
+border-radius:8px;
+}
+
+.category img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.category:hover img{
+transform:scale(1.1);
+}
+
+.category h3{
+position:absolute;
+bottom:25px;
+left:0;
+width:100%;
+color:white;
+font-size:25px;
+background:rgba(0,0,0,.4);
+padding:12px;
+}
+
+.products{
+padding:60px 7%;
+text-align:center;
+}
+
+.controls{
+margin-bottom:30px;
+}
+
+.controls input{
+padding:12px;
+width:250px;
+border:1px solid #ddd;
+border-radius:5px;
+outline:none;
+}
+
+.controls select{
+padding:12px;
+border:1px solid #ddd;
+border-radius:5px;
+margin-left:10px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 3px 12px #ddd;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+text-align:left;
+}
+
+.card h3{
+font-size:16px;
+}
+
+.price{
+color:#b46b55;
+font-weight:600;
+margin:8px 0;
+}
+
+.card button{
+padding:10px;
+width:100%;
+background:#222;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:4px;
+margin-top:8px;
+}
+
+.card button:hover{
+background:#b46b55;
+}
+
+.heart{
+color:#e74c3c;
+background:white !important;
+border:1px solid #ddd !important;
+}
+
+.offer{
+margin:60px 7%;
+padding:65px 20px;
+text-align:center;
+background:#ead6c9;
+border-radius:10px;
+}
+
+.offer h2{
+font-size:35px;
+}
+
+.offer p{
+margin:15px;
+}
+
+footer{
+background:#222;
+color:white;
+padding:45px 7%;
+text-align:center;
+}
+
+footer p{
+margin:10px;
+color:#ccc;
+}
+
+.cart-box{
+position:fixed;
+right:-400px;
+top:0;
+width:350px;
+height:100%;
+background:white;
+z-index:200;
+padding:25px;
+box-shadow:0 0 15px #999;
+transition:.4s;
+overflow:auto;
+}
+
+.cart-box.active{
+right:0;
+}
+
+.cart-box h2{
+margin-bottom:25px;
+}
+
+.close{
+float:right;
+border:none;
+background:none;
+font-size:25px;
+cursor:pointer;
+}
+
+.cart-item{
+padding:12px 0;
+border-bottom:1px solid #ddd;
+}
+
+.cart-total{
+margin-top:25px;
+font-size:20px;
+font-weight:bold;
+}
+
+.checkout{
+background:#b46b55;
+color:white;
+padding:12px;
+width:100%;
+border:none;
+margin-top:20px;
+cursor:pointer;
+}
+
+@media(max-width:900px){
+
+.product-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.category-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+display:none;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+}
+
+@media(max-width:500px){
+
+.product-grid{
+grid-template-columns:1fr;
+}
+
+.hero{
+height:450px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.controls input{
+width:100%;
+}
+
+.controls select{
+margin:10px 0;
+width:100%;
+}
+
+.cart-box{
+width:85%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">STYLEORA.</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Shop</a>
+<a href="#offer">Offers</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="icons">
+<button onclick="showWishlist()">❤️</button>
+<button onclick="openCart()">🛒 <span id="count">0</span></button>
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Discover Your Own Style</h1>
+
+<p>Explore the latest fashion trends.
+Dress beautifully. Feel confident.</p>
+
+<button class="shop-btn"
+onclick="document.getElementById('products').scrollIntoView()">
+SHOP NOW
+</button>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+<h2 class="section-title">Shop By Category</h2>
+
+<div class="category-grid">
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600">
+<h3>Women's Fashion</h3>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+<h3>Men's Fashion</h3>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600">
+<h3>Kids Collection</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<h2 class="section-title">Trending Collection</h2>
+
+<div class="controls">
+
+<input type="text" id="search"
+placeholder="Search your favourite clothes..."
+onkeyup="searchProducts()">
+
+<select id="filter" onchange="filterProducts()">
+<option value="all">All Products</option>
+<option value="women">Women</option>
+<option value="men">Men</option>
+<option value="kids">Kids</option>
+</select>
+
+</div>
+
+<div class="product-grid" id="productGrid">
+
+</div>
+
+</section>
+
+<!-- OFFER -->
+
+<section class="offer" id="offer">
+
+<h2>Special Fashion Sale!</h2>
+
+<p>Discover your favourite styles and enjoy exciting offers.</p>
+
+<button class="shop-btn"
+onclick="document.getElementById('products').scrollIntoView()">
+Explore Collection
+</button>
+
+</section>
+
+<!-- CART -->
+
+<div class="cart-box" id="cart">
+
+<button class="close" onclick="closeCart()">×</button>
+
+<h2>My Shopping Bag 🛍️</h2>
+
+<div id="cartItems"></div>
+
+<div class="cart-total">
+Total: ₹<span id="total">0</span>
+</div>
+
+<button class="checkout" onclick="checkout()">
+Proceed to Checkout
+</button>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h2>STYLEORA.</h2>
+
+<p>Your Style. Your Story.</p>
+
+<p>Contact: styleora@example.com</p>
+
+<p>© 2026 STYLEORA. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+const products=[
+
+{
+name:"Elegant Floral Dress",
+category:"women",
+price:1299,
+image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+},
+
+{
+name:"Casual Summer Outfit",
+category:"women",
+price:999,
+image:"https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600"
+},
+
+{
+name:"Classic Men's Shirt",
+category:"men",
+price:899,
+image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
+},
+
+{
+name:"Men's Casual Outfit",
+category:"men",
+price:1499,
+image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600"
+},
+
+{
+name:"Kids Fashion Wear",
+category:"kids",
+price:699,
+image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"
+},
+
+{
+name:"Designer Women's Wear",
+category:"women",
+price:1799,
+image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
+},
+
+{
+name:"Men's Fashion Jacket",
+category:"men",
+price:1999,
+image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+},
+
+{
+name:"Trendy Kids Outfit",
+category:"kids",
+price:799,
+image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600"
+}
+
+];
+
+let cart=[];
+let wishlist=[];
+
+function displayProducts(list=products){
+
+let html="";
+
+list.forEach((p,index)=>{
+
+html+=`
+
+<div class="card">
+
+<img src="${p.image}" alt="${p.name}">
+
+<div class="card-content">
+
+<h3>${p.name}</h3>
+
+<p class="price">₹${p.price}</p>
+
+<button onclick="addToCart(${products.indexOf(p)})">
+Add to Cart 🛒
+</button>
+
+<button class="heart"
+onclick="addWishlist(${products.indexOf(p)})">
+♡ Add to Wishlist
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("productGrid").innerHTML=html;
+
+}
+
+function addToCart(index){
+
+cart.push(products[index]);
+
+updateCart();
+
+alert("Product added to cart!");
+
+}
+
+function updateCart(){
+
+document.getElementById("count").innerText=cart.length;
+
+let html="";
+let total=0;
+
+cart.forEach((p,index)=>{
+
+total+=p.price;
+
+html+=`
+
+<div class="cart-item">
+
+<h4>${p.name}</h4>
+
+<p>₹${p.price}</p>
+
+<button onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("cartItems").innerHTML=html;
+
+document.getElementById("total").innerText=total;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+function openCart(){
+
+document.getElementById("cart").classList.add("active");
+
+}
+
+function closeCart(){
+
+document.getElementById("cart").classList.remove("active");
+
+}
+
+function addWishlist(index){
+
+wishlist.push(products[index]);
+
+alert("Added to Wishlist ❤️");
+
+}
+
+function showWishlist(){
+
+if(wishlist.length===0){
+
+alert("Your wishlist is empty!");
+
+}else{
+
+alert("Your Wishlist:\n"+
+wishlist.map(p=>p.name+" - ₹"+p.price).join("\n"));
+
+}
+
+}
+
+function searchProducts(){
+
+let value=document.getElementById("search").value.toLowerCase();
+
+let filtered=products.filter(p=>
+p.name.toLowerCase().includes(value)
+);
+
+displayProducts(filtered);
+
+}
+
+function filterProducts(){
+
+let value=document.getElementById("filter").value;
+
+let filtered=value==="all"?
+products:
+products.filter(p=>p.category===value);
+
+displayProducts(filtered);
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("Your cart is empty!");
+
+}else{
+
+alert("Demo checkout! No real payment is processed.");
+
+}
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
